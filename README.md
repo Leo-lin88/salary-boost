@@ -41,7 +41,7 @@ AI 从你的素材中提取三层抽象（事件→模式→元模式），把�
 ### 方式一：直接克隆（推荐）
 
 ```bash
-git clone https://github.com/<your-username>/work-money.git
+git clone https://github.com/Leo-lin88/work-money.git
 cp -r work-money/skills/salary-boost ~/.claude/skills/
 ```
 
