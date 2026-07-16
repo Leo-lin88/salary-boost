@@ -712,6 +712,16 @@
     -->
   </div>
 
+  <!-- ===== Footer Quote ===== -->
+  <div class="section" style="min-height:auto;text-align:center;background:linear-gradient(135deg,#172033 0%,#1a2744 100%);border-color:rgba(243,231,207,0.12);">
+    <div style="position:relative;z-index:1;max-width:900px;margin:0 auto;padding:60px 20px;">
+      <p style="font-size:48px;line-height:1.4;color:#fffaf0;font-family:Georgia,'Times New Roman','Songti SC',serif;font-weight:500;">
+        &ldquo;不管这个世界曾给你怎样的回应，<br>答案永远掌握在我们自己手中，加油。&rdquo;
+      </p>
+      <div style="margin-top:32px;font-size:15px;color:rgba(224,189,122,0.6);letter-spacing:0.12em;">SALARY BOOST &middot; 涨薪顾问</div>
+    </div>
+  </div>
+
   <!-- ===== Disclaimer ===== -->
   <div class="disclaimer">
     <p>本报告由 AI 涨薪顾问自动生成 · 基于你提供的简历和目标岗位信息</p>
