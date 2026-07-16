@@ -41,8 +41,8 @@ AI 从你的素材中提取三层抽象（事件→模式→元模式），把�
 ### 方式一：直接克隆（推荐）
 
 ```bash
-git clone https://github.com/Leo-lin88/work-money.git
-cp -r work-money/skills/salary-boost ~/.claude/skills/
+git clone https://github.com/Leo-lin88/salary-boost.git
+cp -r salary-boost/skills/salary-boost ~/.claude/skills/
 ```
 
 重启 Claude Code 或刷新 skills 后，输入 `/salary-boost` 即可使用。
@@ -50,8 +50,8 @@ cp -r work-money/skills/salary-boost ~/.claude/skills/
 ### 方式二：放在项目里
 
 ```bash
-git clone https://github.com/<your-username>/work-money.git
-cp -r work-money/skills/salary-boost /你的项目路径/.claude/skills/
+git clone https://github.com/<your-username>/salary-boost.git
+cp -r salary-boost/skills/salary-boost /你的项目路径/.claude/skills/
 ```
 
 仅在该项目中可用。
