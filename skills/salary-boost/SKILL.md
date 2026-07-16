@@ -468,6 +468,7 @@ Markdown 报告生成后，主动询问：
 1. 读取本 SKILL.md 同目录下 `references/html-template.md` 获取 HTML 模板
   - 若模板文件读取失败，使用内置精简模板（见下方）
 2. 将 Markdown 报告中的数据填入模板占位符
+   - `{{USER_INITIALS}}` 取用户姓名拼音首字母或中文名拼音首字母大写（如"张一凡"→"ZYF"）
 3. 计算匹配度相关的数字：
   - 综合匹配度 = 强匹配项数 / 总项数 * 100 + 中匹配项数 / 总项数 * 50
   - 环形图 stroke-dashoffset = `364.4 * (1 - matchScore / 100)`
