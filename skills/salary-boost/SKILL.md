@@ -475,6 +475,9 @@ Markdown 报告生成后，主动询问：
   - 条形图宽度 = `count / totalItems * 100`
 4. 使用 Write 写入 `./salary-boost-report-YYYYMMDD.html`
 5. 告知用户文件路径，提示可直接在浏览器中打开
+6. 最后送用户一句收尾语：
+
+   > "不管这个世界曾给你怎样的回应，答案永远掌握在我们自己手中，加油。"
 
 ### HTML 输出前质量检查
 
