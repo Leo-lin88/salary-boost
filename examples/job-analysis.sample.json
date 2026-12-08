@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "job_analysis",
+  "job": {"title": "高级产品经理（示例）", "company": "示例公司", "location": "上海", "jdSource": "用户提供的职位描述"},
+  "requirements": [{"id": "R1", "text": "具备复杂业务流程优化经验", "match": "medium", "evidenceFactIds": ["F1"], "sourceIds": ["S1"]}],
+  "sources": [{"id": "S1", "kind": "market_trend", "url": "https://example.com/report", "title": "示例行业报告", "publisher": "示例发布方", "publishedAt": null, "accessedAt": "2026-12-08", "region": "中国一线城市", "roleScope": "产品经理示例岗位", "claim": "仅用于演示来源记录，不是实际薪资结论", "supportingExcerpt": "演示文本", "limitations": "示例 URL 和内容不可用于真实决策", "supports": ["R1"]}]
+}
