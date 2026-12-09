@@ -1,37 +1,43 @@
 # 涨薪顾问 — Salary Boost
 
-一个用于个人求职辅导的 Agent Skill：通过结构化访谈，从用户确认过的履历事实中挖掘能力证据，再对齐目标岗位，生成有依据、可追溯的求职分析与面试表达。它不是 ATS 筛选器，也不承诺自动判断“真实市场薪资”或保证涨薪结果。
+一个面向个人求职辅导的 Agent Skill：从简历和用户补充中提取已确认的履历事实，深挖能力证据，对齐目标岗位，形成差距分析、STAR 面试叙事和可追溯报告。
 
-## 适用场景
+它保留 Skill 形态，不假装是完整的 ATS 招聘系统，也不承诺自动判断真实市场薪资或保证涨薪结果。
 
-- 复盘个人经历，找出简历中没表达清楚的决策、方法和成果。
-- 将已确认的履历事实映射到目标岗位要求。
-- 整理差距、补强计划和面试 STAR 叙事。
-- 有市场/薪资结论时，记录来源、地区、岗位口径和检索日期，便于用户复核。
+## 使用场景
 
-## 核心流程
+- 梳理经历和方法论，找出简历中没有说清楚的价值；
+- 将已确认事实映射到目标岗位要求；
+- 匹配强项、短板和可执行补强计划；
+- 准备面试中的 30 秒叙事、STAR 案例和能力话术；
+- 对市场或薪资结论保留来源、地区、岗位口径和检索日期。
 
-1. **事实整理**：读取简历，生成 `resume-wiki.json`；每条事实有稳定编号、原文位置、来源类型和确认状态。让用户校对并确认后，才能用于后续分析。
-2. **经历深挖**：围绕高价值事实提问，记录用户补充与原始简历事实的区别；未经用户确认的推断不能写成事实。
-3. **能力画像**：每项优势必须关联事实 ID；解释证据支持什么、不能推出什么。
-4. **岗位对齐**：拆解 JD 为要求，逐条给出 strong/medium/weak/missing 及履历事实证据。匹配等级是辅导判断，不是客观招聘概率。
-5. **WebSearch 研究**：薪资/趋势结论必须保留来源 ID、URL、标题/发布方、访问日期、已知发布日期、地区、岗位口径、支持的主张和局限。无可靠来源时明确说未找到，禁止伪造链接或把搜索摘要当作核实后的数据。
-6. **校验与交付**：保存 JSON 结构化记录，用仓库脚本校验；再生成 Markdown 报告，正文用 `[F#]` 和 `[S#]` 引用事实与网页来源。
+## 技术形态
 
-详细格式见 `skills/salary-boost/references/structured-workflow.md` 和 `schemas/`。示例材料仅用于测试，不是真实个人资料或市场数据。
-
-## 校验
-
-```bash
-python3 scripts/validate-artifacts.py --type resume_wiki examples/resume-wiki.sample.json
-python3 scripts/validate-artifacts.py --type job_analysis examples/job-analysis.sample.json
+```text
+真实简历 / 用户补充
+  -> resume-wiki.json：事实卡片和确认状态
+  -> experience interview：深挖经历、决策和个人贡献
+  -> capability profile：能力画像和证据引用
+  -> JD analysis：逐条岗位要求和强弱匹配
+  -> structured web sources：网络信息来源记录
+  -> Markdown / HTML report：可阅读交付物
 ```
 
-校验通过只表示结构和 ID 引用符合约定，不代表履历事实、网页来源或分析结论真实可靠。
+模型负责访谈、归纳和表达；JSON 与脚本负责保存事实、约束结构和做确定性校验。校验通过不代表分析结论一定准确，仍需用户确认事实并人工复核来源。
 
-## 隐私
+## 完整流程
 
-简历是敏感个人信息。处理真实简历前说明：模型/搜索服务可能收到哪些内容；本地保存文件不等同于本地模型推理。只在用户指定目录创建必要文件，不把原始简历全文重复写入市场研究记录。交付时列出生成文件和删除方式。
+1. **读取简历**：支持 PDF、Word、Markdown 和纯文本。不要把截图、图片或未确认的 OCR 文本直接当作权威事实。
+2. **生成履历 Wiki**：提取事实卡片，保留原文陈述、来源位置、补充来源和确认状态。
+3. **用户确权**：只有用户确认或修正后，事实才可用于后续能力分析。
+4. **经历深挖**：围绕高价值事实询问决策、阻力、个人贡献、可迁移方法和成果。
+5. **能力画像**：每项优势必须关联事实 ID，并说明证据支持的范围。
+6. **岗位对齐**：拆解目标岗位，逐条给出 strong、medium、weak 或 missing，关联履历事实。
+7. **市场研究**：搜索到的薪资或趋势信息要保存来源、页面、时间、地区、岗位口径、支持主张和局限。
+8. **报告交付**：Markdown 报告使用 `[F#]` 引用履历事实，使用 `[S#]` 引用研究来源；可根据需求再生成 HTML。
+
+详细流程参考：[`skills/salary-boost/references/structured-workflow.md`](skills/salary-boost/references/structured-workflow.md)
 
 ## 安装（Claude Code）
 
@@ -40,4 +46,87 @@ git clone https://github.com/Leo-lin88/salary-boost.git
 cp -r salary-boost/skills/salary-boost ~/.claude/skills/
 ```
 
-重启或刷新 Skills 后使用 `/salary-boost`。
+重启或刷新 Claude Skills 后，输入：
+
+```text
+/salary-boost
+```
+
+## 结构化文件
+
+履历事实格式：[`schemas/resume-wiki.schema.json`](schemas/resume-wiki.schema.json)
+
+岗位分析和来源格式：[`schemas/job-analysis.schema.json`](schemas/job-analysis.schema.json)
+
+示例：
+
+- [`examples/resume-wiki.sample.json`](examples/resume-wiki.sample.json)
+- [`examples/job-analysis.sample.json`](examples/job-analysis.sample.json)
+
+示例文件只用于验证格式，不是真实简历或真实市场数据。
+
+## 校验
+
+校验脚本只使用 Python 标准库：
+
+```bash
+python3 scripts/validate-artifacts.py --type resume_wiki examples/resume-wiki.sample.json
+python3 scripts/validate-artifacts.py --type job_analysis examples/job-analysis.sample.json
+```
+
+校验内容包括：
+
+- 必需字段和版本；
+- 唯一且格式正确的事实/来源 ID；
+- 用户确认和来源类型；
+- 日期格式；
+- 岗位分析是否引用了已存在的事实和来源。
+
+校验无法证明：简历事实真实、证据足够、市场来源可信、能力判断准确。
+
+## 报告溯源要求
+
+每条市场或薪资结论应尽量记录：
+
+- 来源 URL；
+- 标题和发布方；
+- 发布日期和访问日期；
+- 地区与岗位口径；
+- 支持的具体主张；
+- 页面信息、样本、方法或适用范围的局限。
+
+没有可靠来源时，应明确说明“未找到可靠数据”，不能伪造来源、精确百分比或工资区间。
+
+## 隐私
+
+简历属于敏感个人信息。处理真实简历前，应说明：
+
+- 当前 Agent 或模型可能会收到哪些简历内容；
+- 本地保存文件不等于本地推理；
+- 生成了哪些文件以及保存位置；
+- 如何删除用户的原始简历、事实记录和报告。
+
+不要把完整简历复制到市场研究记录中，也不要把推断未经确认就写成用户履历事实。
+
+## 仓库结构
+
+```text
+salary-boost/
+├── SKILL.md
+├── README.md
+├── schemas/
+│   ├── resume-wiki.schema.json
+│   └── job-analysis.schema.json
+├── examples/
+│   ├── resume-wiki.sample.json
+│   └── job-analysis.sample.json
+├── scripts/
+│   └── validate-artifacts.py
+└── skills/salary-boost/
+    ├── SKILL.md
+    └── references/
+        ├── structured-workflow.md
+        ├── phase1-decompress.md
+        ├── phase2-abstract.md
+        └── phase3-align.md
+```
