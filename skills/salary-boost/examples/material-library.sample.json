@@ -1,0 +1,7 @@
+{
+  "schemaVersion": "1.0",
+  "artifactType": "material_library",
+  "items": [
+    {"id": "M1", "sourceFactIds": ["F1"], "kind": "method", "userConfirmed": true, "summary": "对月报中重复性整理步骤进行归纳", "capabilityHypothesis": "流程识别与自动化机会判断"}
+  ]
+}

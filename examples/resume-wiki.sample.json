@@ -3,6 +3,6 @@
   "artifactType": "resume_wiki",
   "sourceDocument": "sample-resume.pdf",
   "facts": [
-    {"id": "F1", "experience": "示例项目经历", "claims": [{"text": "负责把月度报表流程从手工整理改为自动化", "sourceLocation": "第2页，项目经历第1段", "origin": "resume"}], "approval": "pending"}
+    {"id": "F1", "experience": "示例项目经历", "claims": [{"text": "负责把月度报表流程从手工整理改为自动化", "sourceLocation": "第2页，项目经历第1段", "origin": "resume"}], "approval": "approved"}
   ]
 }

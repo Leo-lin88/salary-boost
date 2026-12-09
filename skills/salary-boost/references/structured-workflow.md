@@ -1,26 +1,34 @@
-# Structured artifacts and traceable research
+# 涨薪顾问 — 项目说明
 
-Salary Boost remains an Agent Skill: the model conducts the interview and synthesis, while durable artifacts and small deterministic validators reduce format drift and unsupported claims. These checks do not prove that a claim is true; user confirmation and source review remain required.
+这是一个以 Agent Skill 为核心的求职辅导工作流，源自个人求职中的实际需求。它将求职访谈结构化：从经历事实出发，经用户确认和深挖，建立有证据的能力画像，再逐项映射岗位要求。
 
-## Artifacts
+## 流程边界
 
-- `resume-wiki.json`: facts extracted from the resume or explicitly added by the user. Each fact has a stable `F#` ID, source location, origin, and approval state. Use `schemas/resume-wiki.schema.json`.
-- `job-analysis.json`: target job, requirement-by-requirement match, referenced fact IDs, and web research source records. Use `schemas/job-analysis.schema.json`.
-- Human-facing reports can remain Markdown/HTML, but claims should cite fact IDs and web-source IDs (for example `[F3]`, `[S2]`). Never invent a source ID or imply that a search result was verified when it was not.
-
-For salary and market claims, record the exact URL, page title/publisher, access date, publication date when known, region, role scope, claim supported, relevant excerpt, and caveat. If the source does not disclose methodology or sample, say so. A URL alone is not adequate evidence. Store only the minimum excerpt needed; respect source terms and personal-data privacy.
-
-## Checks
-
-Run the standard-library validator before using artifacts in later phases:
-
-```bash
-python3 scripts/validate-artifacts.py --type resume_wiki resume-wiki.json
-python3 scripts/validate-artifacts.py --type job_analysis job-analysis.json
+```text
+提取履历事实 -> 用户确权 -> 经历深挖 -> 能力证据
+              -> 岗位要求匹配 -> 来源记录 -> 面试叙事/报告
 ```
 
-The validator checks required fields, unique IDs, approval/origin states, date shape, and references to existing web source IDs. It does not validate resume truth, source credibility, or the quality of career advice; the Skill must still ask the user to confirm extracted facts and must show evidence for conclusions.
+求职顾问流程和岗位分析均由 Agent 执行。确定性脚本只做数据结构和 ID 引用校验，不替代职业顾问判断、不评估录取概率，也不证明事实或网页来源可靠。
 
-## Privacy and model routing
+## 安装包资源
 
-Write files only in the user's chosen working directory. Before processing a real resume, explain that the Skill may send resume text to the configured model or search provider; local file output does not mean local inference. Do not retain raw resume text in research records. Tell the user which artifacts were created and how to remove them.
+面向 Claude Code 的完整 Skill 包为 `skills/salary-boost/`。将此目录整体复制到 `~/.claude/skills/`，不要只复制单个 `SKILL.md`，否则脚本和 Schema 不会随 Skill 安装。
+
+该目录中资源需与仓库根目录对应文件保持同步：
+
+- `SKILL.md`：阶段流程和行为约束；
+- `schemas/`：事实、素材和岗位分析格式；
+- `scripts/validate-artifacts.py`：结构、事实审批和来源引用检查；
+- `examples/`：虚拟样例，可用来检查安装资源是否完整；
+- `references/`：详细工作流说明。
+
+更新 Skill 时同步维护仓库根目录 `schemas/`、`scripts/` 与 Skill 包内副本，并运行根 README 中的示例校验命令。
+
+## 数据约束
+
+履历事实 ID 形如 `F1`，必须由用户确认或修正后才能作为分析证据。访谈线索 ID 形如 `M1`；岗位要求 ID 使用 `R1`，外部来源使用 `S1`。校验器可验证岗位证据引用了已批准的事实，但不能判断职业分析本身是否合理。
+
+WebSearch 来源尽可能保存 URL、标题、发布方、访问日期、发布日期、地区、岗位级别、支持的主张和局限。无可靠来源时应说明没有足够证据，不生成貌似精准的薪资结论。
+
+简历属于敏感个人信息。Skill 应在读取前说明模型服务的数据接收可能、输出文件保存目录和删除办法。
